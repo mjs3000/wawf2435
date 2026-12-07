@@ -1,0 +1,17 @@
+{
+  "name": "raijin-writeups",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "bun --bun nuxt dev",
+    "generate": "bun --bun nuxt generate"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "nuxt": "^4.0.0",
+    "tailwindcss": "^4.1.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  }
+}

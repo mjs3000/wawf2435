@@ -1,0 +1,28 @@
+CR-8FD00C / relay-78 / cold restart
+03:14 UTC: night shift removed a retired vendor credential from live support.
+03:18 UTC: first key snapshot sealed. At 03:21:07 UTC the boundary gateway
+accepted Relay Support again. The post-restart snapshot is the rehearsal baseline.
+Simulation scope: both boots use the committed recovery volume. Retain field
+maintenance and warning delivery. A meter-rollup job also has an active SLA.
+The warning queue uses its own credential in the support trust store.
+
+Evidence notes
+Gateway time is authoritative. Controller RTC rolled back: order records within
+one boot using monotonic_us. Handshake counters repeat
+after restart. Match time-transfer samples to each boot's monotonic clock.
+A transaction may be amended after the incident handshake; cite the last
+effective receipt of each kind at the handshake. A cancel removes its named
+receipt from the current selection, restoring the preceding effective record. The SQLite capture includes
+its uncheckpointed write-ahead log. Work on a copy of the snapshots directory.
+Mount receipts include speculative reads; commit is recorded separately.
+The cabinet labels bays A and B. Use the filesystem inventory to map the media.
+The maintenance register records issuance, while the controller records acceptance.
+Controller dispatch references are SHA-256 of an issued record including its LF.
+A signature covers the exact bytes of issued.ndjson. To verify in dispatch/:
+openssl pkeyutl -verify -pubin -inkey authority.pem -rawin -in issued.ndjson -sigfile issued.sig
+The public-key PEM SHA-256 is f0b43d1f4ff307dde7b1a72222d5e2955c6206f79e3c90434256357d2981a632.
+Badge serials name credentials. SSH fingerprints use the SHA256 OpenSSH convention.
+The exports span historical commissioning exercises as well as this handoff.
+In the console cite the committed mount and the accepted dispatch receipt for
+the incident boot. Rehearsals begin from the same captured state every time.
+A passing rehearsal is free; twelve failed rehearsals exhaust this case.

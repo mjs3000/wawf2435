@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <defs>
+    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/>
+    </marker>
+    <marker id="greenArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/>
+    </marker>
+    <marker id="grayArrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="500" y="36" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#111827">broken frames heap layout</text>
+
+  <!-- header -->
+  <rect x="50" y="60" width="900" height="90" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="65" y="84" font-family="monospace" font-size="14" font-weight="bold" fill="#312e81">32-byte header</text>
+  <text x="65" y="112" font-family="monospace" font-size="13" fill="#111827">RJFR | version=1 | header_len=0x20 | width=1 | height=1 | frame_count=1 | RFM1 | chunk_len=1024 | reserved</text>
+  <text x="65" y="136" font-family="monospace" font-size="12" fill="#374151">check passes: frame_count * chunk_len + 0x20 &lt;= 0x4000. missing check: chunk_len &lt;= width * height.</text>
+
+  <line x1="500" y1="150" x2="500" y2="202" stroke="#6b7280" stroke-width="2" marker-end="url(#grayArrow)"/>
+  <text x="515" y="180" font-family="monospace" font-size="12" fill="#374151">values used by the parser</text>
+
+  <!-- frame buffer -->
+  <rect x="50" y="210" width="220" height="150" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="160" y="240" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#0c4a6e">frame buffer</text>
+  <text x="160" y="266" text-anchor="middle" font-family="monospace" font-size="13" fill="#0c4a6e">malloc(width * height)</text>
+  <text x="160" y="290" text-anchor="middle" font-family="monospace" font-size="13" fill="#0c4a6e">1 byte for a 1x1 frame</text>
+  <text x="160" y="322" text-anchor="middle" font-family="monospace" font-size="13" fill="#dc2626">read chunk_len bytes here</text>
+  <text x="160" y="344" text-anchor="middle" font-family="monospace" font-size="13" fill="#dc2626">1024 bytes</text>
+
+  <!-- overflow arrow -->
+  <line x1="272" y1="300" x2="326" y2="300" stroke="#dc2626" stroke-width="4" marker-end="url(#redArrow)"/>
+  <text x="299" y="276" text-anchor="middle" font-family="monospace" font-size="11" fill="#dc2626">overflow</text>
+  <text x="299" y="326" text-anchor="middle" font-family="monospace" font-size="11" fill="#dc2626">write</text>
+
+  <!-- struct -->
+  <rect x="330" y="205" width="620" height="175" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="345" y="229" font-family="monospace" font-size="15" font-weight="bold" fill="#7c2d12">recording struct (0x48 bytes)</text>
+
+  <!-- struct cells -->
+  <rect x="345" y="244" width="130" height="98" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="410" y="270" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#14532d">+0x00</text>
+  <text x="410" y="296" text-anchor="middle" font-family="monospace" font-size="13" fill="#14532d">ARCENECS</text>
+  <text x="410" y="320" text-anchor="middle" font-family="monospace" font-size="11" fill="#14532d">keep</text>
+
+  <rect x="487" y="244" width="130" height="98" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="552" y="270" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#7f1d1d">+0x08</text>
+  <text x="552" y="296" text-anchor="middle" font-family="monospace" font-size="13" fill="#7f1d1d">ticket</text>
+  <text x="552" y="320" text-anchor="middle" font-family="monospace" font-size="11" fill="#7f1d1d">set from leak</text>
+
+  <rect x="629" y="244" width="130" height="98" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="694" y="270" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#7f1d1d">+0x20</text>
+  <text x="694" y="296" text-anchor="middle" font-family="monospace" font-size="13" fill="#7f1d1d">callback</text>
+  <text x="694" y="320" text-anchor="middle" font-family="monospace" font-size="11" fill="#7f1d1d">flag routine</text>
+
+  <rect x="771" y="244" width="160" height="98" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+  <text x="851" y="270" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#374151">+0x28</text>
+  <text x="851" y="296" text-anchor="middle" font-family="monospace" font-size="13" fill="#374151">21ENGINE</text>
+  <text x="851" y="320" text-anchor="middle" font-family="monospace" font-size="11" fill="#374151">trailing marker</text>
+
+  <text x="345" y="366" font-family="monospace" font-size="12" fill="#7c2d12">INSPECT leaks engine and ticket.</text>
+
+  <!-- leak note -->
+  <rect x="50" y="430" width="430" height="110" rx="6" fill="#f9fafb" stroke="#6b7280" stroke-width="2"/>
+  <text x="65" y="456" font-family="monospace" font-size="14" font-weight="bold" fill="#111827">INSPECT</text>
+  <text x="65" y="482" font-family="monospace" font-size="13" fill="#111827">engine = PIE base + 0x1504</text>
+  <text x="65" y="506" font-family="monospace" font-size="13" fill="#111827">session ticket = struct + 0x8</text>
+  <text x="65" y="528" font-family="monospace" font-size="12" fill="#374151">both leaked values go into the overflow</text>
+
+  <path d="M480 470 C 540 470, 560 390, 620 375" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#grayArrow)"/>
+
+  <!-- flag routine -->
+  <rect x="620" y="430" width="330" height="120" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="785" y="456" text-anchor="middle" font-family="monospace" font-size="15" font-weight="bold" fill="#14532d">flag routine</text>
+  <text x="785" y="482" text-anchor="middle" font-family="monospace" font-size="13" fill="#14532d">base + 0x1542</text>
+  <text x="785" y="506" text-anchor="middle" font-family="monospace" font-size="13" fill="#14532d">checks ARCENECS and ticket</text>
+  <text x="785" y="530" text-anchor="middle" font-family="monospace" font-size="13" fill="#14532d">prints FINAL CUT: &lt;flag&gt;</text>
+
+  <line x1="694" y1="342" x2="694" y2="424" stroke="#16a34a" stroke-width="3" marker-end="url(#greenArrow)"/>
+  <text x="706" y="405" font-family="monospace" font-size="12" fill="#166534">callback overwritten</text>
+
+  <!-- legend -->
+  <rect x="50" y="580" width="14" height="14" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="72" y="592" font-family="monospace" font-size="12" fill="#374151">red = overflow write</text>
+  <rect x="260" y="580" width="14" height="14" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="282" y="592" font-family="monospace" font-size="12" fill="#374151">green = preserved or checked</text>
+  <rect x="540" y="580" width="14" height="14" fill="#f3f4f6" stroke="#6b7280" stroke-width="1"/>
+  <text x="562" y="592" font-family="monospace" font-size="12" fill="#374151">gray = context</text>
+</svg>

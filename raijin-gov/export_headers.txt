@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Thu, 03 Dec 2026 19:42:24 GMT
+Content-Disposition: inline; filename=TKT-0040_report.pdf
+Content-Type: application/pdf
+Content-Length: 24506
+Last-Modified: Thu, 03 Dec 2026 19:42:24 GMT
+Cache-Control: no-cache
+ETag: "1796326944.332826-24506-1332217750"
+X-Powered-By: Raijin-GovPortal/1.2.0
+X-Frame-Options: SAMEORIGIN
+Server: gunicorn/21.2.0
+Set-Cookie: player_id=vuo3lra7sipv0rmcr4otsq1h; Expires=Fri, 04 Dec 2026 19:42:24 GMT; Max-Age=86400; HttpOnly; Path=/; SameSite=Lax
+Connection: close
+
