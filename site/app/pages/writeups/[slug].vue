@@ -34,10 +34,11 @@ function toggleFlag(event: MouseEvent) {
 
 onMounted(followReference)
 watch(() => route.hash, followReference, { flush: 'post' })
-useSeoMeta({
-  title: entry.title + ' (' + entry.category + ') · Raijin Archive',
-  description: entry.category + ' challenge writeup from Raijin CTF 2026 by ' + team + '.'
-})
+useArchiveMeta(
+  entry.title + ' (' + entry.category + ') · ' + team,
+  'A ' + entry.category + ' challenge writeup from Raijin CTF 2026 by ' + team + '.',
+  'article'
+)
 </script>
 
 <template>

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import catalog from '#archive/index.json'
 
-useSeoMeta({ title: 'Raijin Archive · CTF Writeups', description: 'Browse the Raijin CTF 2026 challenge writeups by title and category.' })
+useArchiveMeta(
+  'Cyverdarian Aphanes · Raijin CTF 2026',
+  'Explore the team’s ' + catalog.length + ' challenge writeups from Raijin CTF 2026, with field notes, screenshots, and lessons learned.',
+  'website'
+)
 const search = ref('')
 const category = ref('')
 const categories = [...new Set(catalog.map(entry => entry.category))].sort()
